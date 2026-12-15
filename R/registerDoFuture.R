@@ -208,7 +208,6 @@
 #' 
 #' @importFrom future nbrOfWorkers
 #' @importFrom foreach setDoPar
-#' @importFrom utils packageVersion
 #' @export
 #' @keywords utilities
 registerDoFuture <- function(flavor = c("%dopar%", "%dofuture%")) {  #nolint
@@ -228,7 +227,7 @@ registerDoFuture <- function(flavor = c("%dopar%", "%dofuture%")) {  #nolint
   info <- function(data, item) {
     switch(item,
       name = name,
-      version = packageVersion("doFuture"),
+      version = get_namespace_version("doFuture"),
       workers = nbrOfWorkers(),
     )
   }

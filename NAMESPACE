@@ -31,6 +31,5 @@ importFrom(iterators,iter)
 importFrom(utils,
   capture.output,
   globalVariables,
-  head,
-  packageVersion
+  head
 )
