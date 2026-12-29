@@ -1,19 +1,30 @@
 ## Private functions imported from 'future' and 'future.apply'
-make_rng_seeds <- import_future("make_rng_seeds")
-next_random_seed <- import_future("next_random_seed")
-set_random_seed <- import_future("set_random_seed")
-stop_if_not <- import_future("stop_if_not")
-hpaste <- import_future("hpaste")
-trim <- import_future("trim")
-
-get_namespace_version <- import_future("get_namespace_version", default = function(pkg) {
-  if (!isNamespaceLoaded(pkg)) {
-    stop(sprintf("Namespace is not loaded: %s", sQuote(pkg)), call. = FALSE)
-  }
-  v <- getNamespaceVersion(pkg)[[1L]]
-  structure(list(as.integer(strsplit(v, "[.-]")[[1L]])),
-            class = c("package_version", "numeric_version"))
-})
+##
+## They are imported when the package is loaded, and not when it is
+## installed. If imported when installed, we would get copies of the
+## functions from the versions of 'future' and 'future.apply' available
+## at that time, which would then be used also after those packages have
+## been updated.
+##
+## The following are placeholders assigned by import_future_functions(),
+## which is called by .onLoad(). This means that none of them can be used
+## by code that is evaluated when the package is installed.
+make_rng_seeds <- NULL
+next_random_seed <- NULL
+set_random_seed <- NULL
+stop_if_not <- NULL
+hpaste <- NULL
+trim <- NULL
+get_namespace_version <- NULL
+mdebug <- NULL
+mdebugf <- NULL
+mdebug_push <- NULL
+mdebugf_push <- NULL
+mdebugf_pop <- NULL
+mprint <- NULL
+mstr <- NULL
+makeChunks <- NULL
+.debug <- NULL
 
 ## Debug functions imported from 'future'. Their output is controlled by
 ## argument 'debug', which defaults to R option 'future.debug'. Here, all
@@ -24,19 +35,34 @@ import_future_debug <- function(name) {
   formals(fcn)[["debug"]] <- TRUE
   fcn
 }
-mdebug <- import_future_debug("mdebug")
-mdebugf <- import_future_debug("mdebugf")
-mdebug_push <- import_future_debug("mdebug_push")
-mdebugf_push <- import_future_debug("mdebugf_push")
-mdebugf_pop <- import_future_debug("mdebugf_pop")
-mprint <- import_future_debug("mprint")
-mstr <- import_future_debug("mstr")
-makeChunks <- import_future_apply("makeChunks")
-
-## An environment must be imported when the package is loaded, otherwise
-## we would get a copy and not share the state with 'future'
-.debug <- NULL
 
 import_future_functions <- function() {
+  make_rng_seeds <<- import_future("make_rng_seeds")
+  next_random_seed <<- import_future("next_random_seed")
+  set_random_seed <<- import_future("set_random_seed")
+  stop_if_not <<- import_future("stop_if_not")
+  hpaste <<- import_future("hpaste")
+  trim <<- import_future("trim")
+  makeChunks <<- import_future_apply("makeChunks")
+
+  get_namespace_version <<- import_future("get_namespace_version", default = function(pkg) {
+    if (!isNamespaceLoaded(pkg)) {
+      stop(sprintf("Namespace is not loaded: %s", sQuote(pkg)), call. = FALSE)
+    }
+    v <- getNamespaceVersion(pkg)[[1L]]
+    structure(list(as.integer(strsplit(v, "[.-]")[[1L]])),
+              class = c("package_version", "numeric_version"))
+  })
+
+  ## Debug functions
+  mdebug <<- import_future_debug("mdebug")
+  mdebugf <<- import_future_debug("mdebugf")
+  mdebug_push <<- import_future_debug("mdebug_push")
+  mdebugf_push <<- import_future_debug("mdebugf_push")
+  mdebugf_pop <<- import_future_debug("mdebugf_pop")
+  mprint <<- import_future_debug("mprint")
+  mstr <<- import_future_debug("mstr")
+
+  ## An environment, which is shared with 'future'
   .debug <<- import_future(".debug", mode = "environment")
 }

@@ -66,6 +66,7 @@ inRCmdCheck <- local({
 
 ## covr: skip=all
 .onLoad <- function(libname, pkgname) {
+  ## Must be called first, because it imports functions used below
   import_future_functions()
 
   value <- getOption("doFuture.debug")

@@ -47,6 +47,50 @@ stopifnot(identical(fcn, default))
 message("*** import_future() ... DONE")
 
 
+message("*** Functions imported when package is loaded ...")
+
+ns <- getNamespace("doFuture")
+future_ns <- getNamespace("future")
+
+## Imported as-is
+names <- c(
+  "make_rng_seeds", "next_random_seed", "set_random_seed",
+  "stop_if_not", "hpaste", "trim", "get_namespace_version"
+)
+for (name in names) {
+  message("- ", name, "()")
+  stopifnot(
+    is.function(ns[[name]]),
+    identical(ns[[name]], future_ns[[name]])
+  )
+}
+
+## Imported with a different default for argument 'debug'
+names <- c(
+  "mdebug", "mdebugf", "mdebug_push", "mdebugf_push", "mdebugf_pop",
+  "mprint", "mstr"
+)
+for (name in names) {
+  message("- ", name, "()")
+  stopifnot(
+    is.function(ns[[name]]),
+    identical(body(ns[[name]]), body(future_ns[[name]])),
+    isTRUE(formals(ns[[name]])[["debug"]])
+  )
+}
+
+## Shared environment
+stopifnot(
+  is.environment(ns[[".debug"]]),
+  identical(ns[[".debug"]], future_ns[[".debug"]])
+)
+
+## Imported from 'future.apply'
+stopifnot(identical(ns[["makeChunks"]], getNamespace("future.apply")[["makeChunks"]]))
+
+message("*** Functions imported when package is loaded ... DONE")
+
+
 message("*** queryRCmdCheck() ...")
 
 res <- queryRCmdCheck()
