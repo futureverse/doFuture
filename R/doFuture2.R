@@ -274,7 +274,7 @@ doFuture2 <- function(obj, expr, envir, data) {   #nolint
   if (is.null(seeds)) {
     seed_assignment <- NULL
   } else {
-    seed_assignment <- quote(assign(".Random.seed", ...future.seeds_ii[[jj]], envir = globalenv(), inherits = FALSE))
+    seed_assignment <- quote(future:::set_random_seed(...future.seeds_ii[[jj]]))
   }
   expr_mapreduce <- bquote_apply(tmpl_expr_with_or_without_rng)
   rm(list = c("dummy_globals", "seed_assignment")) ## Not needed anymore
