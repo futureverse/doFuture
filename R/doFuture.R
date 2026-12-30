@@ -1,7 +1,7 @@
 #' @importFrom foreach getErrorIndex getErrorValue getResult makeAccum
 #' @importFrom iterators iter
 #' @importFrom future future resolve value Future FutureError getGlobalsAndPackages
-#' @importFrom utils head capture.output
+#' @importFrom utils head capture.output str
 #' @importFrom globals globalsByName
 doFuture <- local({
   tmpl_dummy_globals <- bquote_compile({

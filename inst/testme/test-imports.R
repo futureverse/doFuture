@@ -55,7 +55,7 @@ future_ns <- getNamespace("future")
 ## Imported as-is
 names <- c(
   "make_rng_seeds", "next_random_seed", "set_random_seed",
-  "stop_if_not", "hpaste", "trim", "get_namespace_version"
+  "stop_if_not", "hpaste", "trim"
 )
 for (name in names) {
   message("- ", name, "()")
@@ -64,6 +64,18 @@ for (name in names) {
     identical(ns[[name]], future_ns[[name]])
   )
 }
+
+## Imported as-is, if it exists, otherwise a built-in fallback is used,
+## e.g. future (<= 1.83.0) does not have get_namespace_version()
+message("- get_namespace_version()")
+fcn <- ns[["get_namespace_version"]]
+stopifnot(is.function(fcn))
+if (exists("get_namespace_version", mode = "function", envir = future_ns, inherits = FALSE)) {
+  stopifnot(identical(fcn, future_ns[["get_namespace_version"]]))
+}
+stopifnot(fcn("doFuture") == packageVersion("doFuture"))
+res <- tryCatch(fcn("no_such_package"), error = identity)
+stopifnot(inherits(res, "error"))
 
 ## Imported with a different default for argument 'debug'
 names <- c(

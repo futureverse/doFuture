@@ -1,7 +1,7 @@
 #' @importFrom foreach getErrorIndex getErrorValue getResult makeAccum
 #' @importFrom iterators iter
 #' @importFrom future future resolve resolved result value Future getGlobalsAndPackages FutureError
-#' @importFrom utils head capture.output
+#' @importFrom utils head capture.output str
 #' @importFrom globals globalsByName
 #  ## Just a dummy import to please 'R CMD check'
 #' @import future.apply
